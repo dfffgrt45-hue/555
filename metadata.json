@@ -1,0 +1,6 @@
+{
+  "name": "نبض - منصة الفيديو القصيرة",
+  "description": "منصة فيديو قصيرة متكاملة بالعربية مع بث مباشر، دويتو، تعليقات فورية، رسائل خاصة، بحث واستكشاف، واستوديو نشر وتصوير كامل.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
