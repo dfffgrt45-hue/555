@@ -255,7 +255,7 @@ export function VideoFeed({
 
       {/* Desktop Prev/Next floating navigation */}
       {videos.length > 1 && (
-        <div className="hidden lg:flex flex-col gap-2.5 fixed start-6 top-1/2 -translate-y-1/2 z-20">
+        <div className="hidden lg:flex flex-col gap-2.5 fixed end-6 top-1/2 -translate-y-1/2 z-20">
           <button
             type="button"
             disabled={activeIndex === 0}

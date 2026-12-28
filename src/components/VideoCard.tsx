@@ -226,7 +226,7 @@ export function VideoCard({
       {/* Main 9:16 Video Frame */}
       <div
         onClick={handleStageTap}
-        className="relative w-full h-full lg:h-[calc(100vh-24px)] lg:w-auto lg:aspect-[9/16] lg:max-w-[calc(100%-92px)] lg:rounded-2xl overflow-hidden bg-zinc-950 shadow-2xl shadow-black/40 cursor-pointer"
+        className="relative w-full h-full lg:h-[calc(100dvh-24px)] lg:max-h-[920px] lg:w-auto lg:aspect-[9/16] lg:shrink-0 lg:rounded-2xl overflow-hidden bg-zinc-950 shadow-2xl shadow-black/40 cursor-pointer"
       >
         {/* Media Layer */}
         {hasNativeVideo ? (
@@ -286,8 +286,8 @@ export function VideoCard({
         <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/70 via-black/25 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/88 via-black/45 to-transparent" />
 
-        {/* Subtle mute & speed controls top-left inside frame */}
-        <div className="absolute top-14 lg:top-4 start-3.5 z-20 flex items-center gap-2">
+        {/* Subtle mute & speed controls top-start inside frame */}
+        <div className="absolute top-[56px] lg:top-4 start-3.5 z-20 flex items-center gap-2">
           <button
             type="button"
             onClick={(e) => {
@@ -348,8 +348,8 @@ export function VideoCard({
           </div>
         )}
 
-        {/* Mobile/Inline Action Rail (on mobile inside the frame; on desktop moved outside beside the frame) */}
-        <div className="lg:hidden absolute end-2.5 bottom-[86px] z-20 flex flex-col items-center gap-3.5">
+        {/* Mobile/Inline Action Rail (compact spacing so all icons remain visible on short screens) */}
+        <div className="lg:hidden absolute end-2 bottom-[68px] z-20 flex flex-col items-center gap-2 max-h-[calc(100%-130px)] overflow-y-auto no-scrollbar py-1">
           <ActionRailContent
             video={video}
             isLiked={isLiked}
@@ -555,7 +555,7 @@ export function VideoCard({
       </div>
 
       {/* Desktop Side Action Rail (outside video frame, authentic TikTok web) */}
-      <div className="hidden lg:flex flex-col items-center justify-end gap-4 h-[calc(100vh-24px)] pb-6 ms-4 shrink-0">
+      <div className="hidden lg:flex flex-col items-center justify-end gap-2.5 xl:gap-3.5 h-[calc(100dvh-24px)] max-h-[920px] pb-4 ms-4 shrink-0 overflow-y-auto no-scrollbar">
         <ActionRailContent
           video={video}
           isLiked={isLiked}
@@ -616,77 +616,77 @@ function ActionRailContent({
   onOpenMore,
 }: ActionRailContentProps) {
   const btnCircle = onDark
-    ? 'w-11 h-11 rounded-full bg-black/35 backdrop-blur-sm text-white flex items-center justify-center active:scale-90 transition-transform cursor-pointer'
-    : 'w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center active:scale-90 transition-all cursor-pointer';
+    ? 'w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm text-white flex items-center justify-center active:scale-90 transition-transform cursor-pointer shrink-0'
+    : 'w-11 h-11 xl:w-12 xl:h-12 rounded-full bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center active:scale-90 transition-all cursor-pointer shrink-0';
 
   const countText = onDark
-    ? 'font-mono-num text-[11.5px] font-semibold text-white drop-shadow'
-    : 'font-mono-num text-[12px] font-semibold text-zinc-600 dark:text-zinc-400';
+    ? 'font-mono-num text-[11px] font-semibold text-white drop-shadow leading-none'
+    : 'font-mono-num text-[11.5px] font-semibold text-zinc-600 dark:text-zinc-400 leading-none';
 
   return (
     <>
       {/* Avatar + Quick Follow */}
-      <div className="relative mb-2">
+      <div className="relative mb-1.5 shrink-0">
         <button type="button" onClick={onSelectAuthor} className="block cursor-pointer" aria-label={video.authorName}>
-          <Avatar src={video.authorAvatar} name={video.authorName} size="md" className="ring-2 ring-white/80 dark:ring-zinc-900 rounded-full" />
+          <Avatar src={video.authorAvatar} name={video.authorName} size={onDark ? 'sm' : 'md'} className="ring-2 ring-white/80 dark:ring-zinc-900 rounded-full" />
         </button>
         {!isOwner && (
           <button
             type="button"
             onClick={onToggleFollow}
             aria-label={isFollowing ? 'إلغاء المتابعة' : 'متابعة'}
-            className={`absolute -bottom-2 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full flex items-center justify-center shadow transition-transform active:scale-90 cursor-pointer ${
+            className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full flex items-center justify-center shadow transition-transform active:scale-90 cursor-pointer ${
               isFollowing ? 'bg-zinc-800 text-white' : 'bg-[#ff2d55] text-white'
             }`}
           >
-            {isFollowing ? <Check className="w-3 h-3" strokeWidth={3} /> : <Plus className="w-3 h-3" strokeWidth={3} />}
+            {isFollowing ? <Check className="w-3 h-3 shrink-0" strokeWidth={3} /> : <Plus className="w-3 h-3 shrink-0" strokeWidth={3} />}
           </button>
         )}
       </div>
 
       {/* Like */}
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-0.5 shrink-0">
         <button type="button" onClick={onToggleLike} className={btnCircle} aria-label="إعجاب">
-          <Heart className={`w-6 h-6 transition-transform ${isLiked ? 'fill-[#ff2d55] text-[#ff2d55] scale-110' : ''}`} />
+          <Heart className={`${onDark ? 'w-5 h-5' : 'w-6 h-6'} shrink-0 transition-transform ${isLiked ? 'fill-[#ff2d55] text-[#ff2d55] scale-110' : ''}`} />
         </button>
         <span className={countText}>{formatCompactCount(video.likesCount)}</span>
       </div>
 
       {/* Comments */}
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-0.5 shrink-0">
         <button type="button" onClick={onOpenComments} className={btnCircle} aria-label="التعليقات">
-          <MessageCircle className="w-6 h-6" />
+          <MessageCircle className={`${onDark ? 'w-5 h-5' : 'w-6 h-6'} shrink-0`} />
         </button>
         <span className={countText}>{formatCompactCount(video.commentsCount)}</span>
       </div>
 
       {/* Bookmark */}
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-0.5 shrink-0">
         <button type="button" onClick={onToggleBookmark} className={btnCircle} aria-label="حفظ">
-          <Bookmark className={`w-6 h-6 ${isBookmarked ? 'fill-amber-400 text-amber-400' : ''}`} />
+          <Bookmark className={`${onDark ? 'w-5 h-5' : 'w-6 h-6'} shrink-0 ${isBookmarked ? 'fill-amber-400 text-amber-400' : ''}`} />
         </button>
         <span className={countText}>{formatCompactCount(video.bookmarksCount)}</span>
       </div>
 
       {/* Repost */}
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-0.5 shrink-0">
         <button type="button" onClick={onToggleRepost} className={btnCircle} aria-label="إعادة نشر">
-          <Repeat2 className={`w-5 h-5 ${isReposted ? 'text-emerald-400' : ''}`} />
+          <Repeat2 className={`w-5 h-5 shrink-0 ${isReposted ? 'text-emerald-400' : ''}`} />
         </button>
         <span className={countText}>{formatCompactCount(video.repostsCount)}</span>
       </div>
 
       {/* Share */}
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-0.5 shrink-0">
         <button type="button" onClick={onOpenShare} className={btnCircle} aria-label="مشاركة">
-          <Share2 className="w-5 h-5" />
+          <Share2 className="w-5 h-5 shrink-0" />
         </button>
         <span className={countText}>{formatCompactCount(video.sharesCount)}</span>
       </div>
 
       {/* More */}
       <button type="button" onClick={onOpenMore} className={btnCircle} aria-label="المزيد من الخيارات">
-        <MoreHorizontal className="w-5 h-5" />
+        <MoreHorizontal className="w-5 h-5 shrink-0" />
       </button>
 
       {/* Spinning vinyl audio disc */}

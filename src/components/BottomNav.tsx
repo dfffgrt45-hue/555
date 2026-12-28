@@ -24,43 +24,47 @@ export function BottomNav({ activeTab, onSelectTab, unreadCount, overlayDark = f
     >
       <div className="grid grid-cols-5 items-center h-[56px]">
         <button
+          type="button"
           onClick={() => onSelectTab('home')}
           className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
             activeTab === 'home' || activeTab === 'following' || activeTab === 'friends' ? activeText : ''
           }`}
         >
-          <Home className="w-[21px] h-[21px]" strokeWidth={activeTab === 'home' ? 2.4 : 1.8} />
+          <Home className="w-[21px] h-[21px] shrink-0" strokeWidth={activeTab === 'home' ? 2.4 : 1.9} />
           <span className="text-[10px] font-medium whitespace-nowrap">الرئيسية</span>
         </button>
 
         <button
+          type="button"
           onClick={() => onSelectTab('explore')}
           className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
             activeTab === 'explore' || activeTab === 'live' ? activeText : ''
           }`}
         >
-          <Compass className="w-[21px] h-[21px]" strokeWidth={activeTab === 'explore' ? 2.4 : 1.8} />
+          <Compass className="w-[21px] h-[21px] shrink-0" strokeWidth={activeTab === 'explore' ? 2.4 : 1.9} />
           <span className="text-[10px] font-medium whitespace-nowrap">استكشاف</span>
         </button>
 
         <button
+          type="button"
           onClick={() => onSelectTab('create')}
           aria-label="نشر مقطع جديد"
           className="min-h-[44px] flex items-center justify-center cursor-pointer"
         >
           <span className="w-11 h-8 rounded-xl bg-[#ff2d55] text-white flex items-center justify-center active:scale-95 transition-transform">
-            <Plus className="w-5 h-5" strokeWidth={2.8} />
+            <Plus className="w-5 h-5 shrink-0" strokeWidth={2.8} />
           </span>
         </button>
 
         <button
+          type="button"
           onClick={() => onSelectTab('messages')}
           className={`relative min-h-[44px] flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
             activeTab === 'messages' || activeTab === 'notifications' ? activeText : ''
           }`}
         >
           <span className="relative">
-            <MessageSquare className="w-[21px] h-[21px]" strokeWidth={activeTab === 'messages' ? 2.4 : 1.8} />
+            <MessageSquare className="w-[21px] h-[21px] shrink-0" strokeWidth={activeTab === 'messages' ? 2.4 : 1.9} />
             {unreadCount > 0 && (
               <span className="font-mono-num absolute -top-1.5 -start-2 min-w-[16px] h-4 px-1 rounded-full bg-[#ff2d55] text-white text-[9px] font-bold flex items-center justify-center">
                 {unreadCount > 9 ? '9+' : unreadCount}
@@ -71,12 +75,13 @@ export function BottomNav({ activeTab, onSelectTab, unreadCount, overlayDark = f
         </button>
 
         <button
+          type="button"
           onClick={() => onSelectTab('profile')}
           className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
             activeTab === 'profile' ? activeText : ''
           }`}
         >
-          <User className="w-[21px] h-[21px]" strokeWidth={activeTab === 'profile' ? 2.4 : 1.8} />
+          <User className="w-[21px] h-[21px] shrink-0" strokeWidth={activeTab === 'profile' ? 2.4 : 1.9} />
           <span className="text-[10px] font-medium whitespace-nowrap">ملفي</span>
         </button>
       </div>

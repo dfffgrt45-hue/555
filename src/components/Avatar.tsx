@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BadgeCheck } from 'lucide-react';
 
 interface AvatarProps {
@@ -20,6 +20,9 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
 
 export function Avatar({ src, name, size = 'md', verified = false, ring = false, className = '' }: AvatarProps) {
   const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
   const initials = (name || 'م').trim().slice(0, 1).toUpperCase();
 
   return (
